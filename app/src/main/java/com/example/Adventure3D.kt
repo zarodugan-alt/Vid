@@ -76,18 +76,18 @@ import kotlin.math.min
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-private val Night = Color(0xFF0A1C27)
-private val Glass = Color(0xD9172D3A)
-private val Aqua = Color(0xFF7CE3D2)
-private val Gold = Color(0xFFFFD274)
-private val Pale = Color(0xFFEAF4EE)
+private val Night = Color(0xFF0A1C27.toInt())
+private val Glass = Color(0xD9172D3A.toInt())
+private val Aqua = Color(0xFF7CE3D2.toInt())
+private val Gold = Color(0xFFFFD274.toInt())
+private val Pale = Color(0xFFEAF4EE.toInt())
 
 private enum class PlayMode(val title: String, val sub: String, val tint: Color) {
     HOME("WORLD GAMES", "Choose an adventure", Aqua),
     ADVENTURE("THE LOST CONSTELLATION", "Explore the wilds · gather the fallen star shards", Gold),
-    RACE("SKYBRIDGE SPRINT", "Fly through every gate before the sun sets", Color(0xFF69D7FF)),
-    RELICS("RELIC RALLY", "Seek the old-world treasures hidden across the island", Color(0xFFEF9BFF)),
-    ARCHERY("WILDFIRE ARCHERY", "Aim, loose, and strike five targets in the forest", Color(0xFFFF9074));
+    RACE("SKYBRIDGE SPRINT", "Fly through every gate before the sun sets", Color(0xFF69D7FF.toInt())),
+    RELICS("RELIC RALLY", "Seek the old-world treasures hidden across the island", Color(0xFFEF9BFF.toInt())),
+    ARCHERY("WILDFIRE ARCHERY", "Aim, loose, and strike five targets in the forest", Color(0xFFFF9074.toInt()));
 
     val playable get() = this != HOME
 }
@@ -352,8 +352,8 @@ private class GameSurface(context: Context, private val session: GameSession) : 
 }
 
 @Composable private fun HomeMenu(hud: HudState,session:GameSession,onStart:(PlayMode)->Unit) {
-    Box(Modifier.fillMaxSize().background(Color(0x55101D26)),contentAlignment=Alignment.CenterStart) {
-        Card(Modifier.fillMaxWidth(.57f).padding(start=30.dp,top=18.dp,bottom=18.dp),shape=RoundedCornerShape(28.dp),colors=CardDefaults.cardColors(containerColor=Color(0xEA102631))) {
+    Box(Modifier.fillMaxSize().background(Color(0x55101D26.toInt())),contentAlignment=Alignment.CenterStart) {
+        Card(Modifier.fillMaxWidth(.57f).padding(start=30.dp,top=18.dp,bottom=18.dp),shape=RoundedCornerShape(28.dp),colors=CardDefaults.cardColors(containerColor=Color(0xEA102631.toInt()))) {
             Column(Modifier.padding(horizontal=24.dp,vertical=18.dp)) {
                 Row(verticalAlignment=Alignment.CenterVertically){
                     Icon(Icons.Filled.Explore,null,tint=Aqua,modifier=Modifier.size(19.dp)); Spacer(Modifier.width(8.dp))
@@ -361,24 +361,24 @@ private class GameSurface(context: Context, private val session: GameSession) : 
                 }
                 Spacer(Modifier.height(6.dp))
                 Text("AETHERWILD",color=Color.White,fontSize=34.sp,fontWeight=FontWeight.Black,letterSpacing=3.sp)
-                Text("One living island. Four ways to play.",color=Color(0xFFC6DAD8),fontSize=13.sp)
+                Text("One living island. Four ways to play.",color=Color(0xFFC6DAD8.toInt()),fontSize=13.sp)
                 Spacer(Modifier.height(14.dp))
                 val modes=listOf(PlayMode.ADVENTURE,PlayMode.RACE,PlayMode.RELICS,PlayMode.ARCHERY)
                 modes.forEach { mode ->
-                    Surface(onClick={onStart(mode)},modifier=Modifier.fillMaxWidth().padding(vertical=3.dp),shape=RoundedCornerShape(15.dp),color=Color(0xFF203A45)) {
+                    Surface(onClick={onStart(mode)},modifier=Modifier.fillMaxWidth().padding(vertical=3.dp),shape=RoundedCornerShape(15.dp),color=Color(0xFF203A45.toInt())) {
                         Row(Modifier.padding(horizontal=13.dp,vertical=9.dp),verticalAlignment=Alignment.CenterVertically) {
                             Icon(when(mode){PlayMode.ADVENTURE->Icons.Filled.Star;PlayMode.RACE->Icons.Filled.Flag;PlayMode.RELICS->Icons.Filled.GpsFixed;else->Icons.Filled.Bolt},null,tint=mode.tint,modifier=Modifier.size(20.dp))
                             Spacer(Modifier.width(11.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(mode.title,color=Color.White,fontSize=11.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=.7.sp)
-                                Text(mode.sub,color=Color(0xFFA7BFBD),fontSize=9.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
+                                Text(mode.sub,color=Color(0xFFA7BFBD.toInt()),fontSize=9.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
                             }
                             Text(if(mode==PlayMode.ADVENTURE) "PLAY" else session.best(mode),color=mode.tint,fontSize=9.sp,fontWeight=FontWeight.Black)
                         }
                     }
                 }
                 Spacer(Modifier.height(6.dp))
-                Text("MOVE  ·  left stick     LOOK  ·  drag     JUMP  ·  right button",color=Color(0xFF8FA8A7),fontSize=9.sp)
+                Text("MOVE  ·  left stick     LOOK  ·  drag     JUMP  ·  right button",color=Color(0xFF8FA8A7.toInt()),fontSize=9.sp)
             }
         }
         Column(Modifier.align(Alignment.BottomEnd).padding(end=24.dp,bottom=18.dp),horizontalAlignment=Alignment.End) {
@@ -411,10 +411,10 @@ private class GameSurface(context: Context, private val session: GameSession) : 
         Joystick(session::move,Modifier.align(Alignment.BottomStart).padding(start=20.dp,bottom=18.dp))
         Column(Modifier.align(Alignment.BottomEnd).padding(end=24.dp,bottom=18.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(9.dp)) {
             RoundAction(if(hud.mode==PlayMode.ARCHERY) "FIRE" else if(hud.mode==PlayMode.RACE) "DASH" else "PING",hud.mode.tint,session::requestAction)
-            RoundAction("JUMP",Color(0xFFE8F1E8),session::requestJump)
+            RoundAction("JUMP",Color(0xFFE8F1E8.toInt()),session::requestJump)
         }
         if(hud.completed) {
-            Surface(Modifier.align(Alignment.Center),shape=RoundedCornerShape(22.dp),color=Color(0xEE102631)) {
+            Surface(Modifier.align(Alignment.Center),shape=RoundedCornerShape(22.dp),color=Color(0xEE102631.toInt())) {
                 Column(Modifier.padding(horizontal=24.dp,vertical=17.dp),horizontalAlignment=Alignment.CenterHorizontally) {
                     Text("ADVENTURE COMPLETE",color=Gold,fontSize=11.sp,fontWeight=FontWeight.Black,letterSpacing=1.5.sp)
                     Spacer(Modifier.height(5.dp)); Text(hud.message,color=Color.White,fontSize=13.sp,fontWeight=FontWeight.Bold,textAlign=TextAlign.Center)
@@ -426,7 +426,7 @@ private class GameSurface(context: Context, private val session: GameSession) : 
 }
 
 @Composable private fun RoundAction(label:String,tint:Color,onClick:()->Unit) {
-    Surface(onClick=onClick,shape=CircleShape,color=Color(0xB919333D),border=androidx.compose.foundation.BorderStroke(1.dp,tint.copy(alpha=.7f)),modifier=Modifier.size(68.dp)) {
+    Surface(onClick=onClick,shape=CircleShape,color=Color(0xB919333D.toInt()),border=androidx.compose.foundation.BorderStroke(1.dp,tint.copy(alpha=.7f)),modifier=Modifier.size(68.dp)) {
         Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center) {
             Icon(if(label=="JUMP") Icons.Filled.KeyboardArrowUp else if(label=="PING") Icons.Filled.MyLocation else Icons.Filled.Bolt,null,tint=tint,modifier=Modifier.size(22.dp))
             Text(label,color=tint,fontSize=9.sp,fontWeight=FontWeight.Black,letterSpacing=.5.sp)
@@ -447,10 +447,10 @@ private class GameSurface(context: Context, private val session: GameSession) : 
         }
         detectDragGestures(onDragStart=::update,onDragEnd={knob=Offset.Zero;onMove(0f,0f)},onDragCancel={knob=Offset.Zero;onMove(0f,0f)}) { c,_->update(c.position);c.consume() }
     }) {
-        drawCircle(Color(0x663D6870),radius=size.minDimension*.48f)
-        drawCircle(Color(0xB516303A),radius=size.minDimension*.39f)
+        drawCircle(Color(0x663D6870.toInt()),radius=size.minDimension*.48f)
+        drawCircle(Color(0xB516303A.toInt()),radius=size.minDimension*.39f)
         drawCircle(Aqua.copy(alpha=.34f),radius=size.minDimension*.38f,style=Stroke(width=2.dp.toPx()))
-        drawCircle(Color(0xD94D7780),radius=size.minDimension*.19f,center=Offset(size.width/2f+knob.x,size.height/2f+knob.y))
+        drawCircle(Color(0xD94D7780.toInt()),radius=size.minDimension*.19f,center=Offset(size.width/2f+knob.x,size.height/2f+knob.y))
         drawCircle(Aqua.copy(alpha=.85f),radius=size.minDimension*.19f,center=Offset(size.width/2f+knob.x,size.height/2f+knob.y),style=Stroke(width=2.dp.toPx()))
     }
 }
@@ -647,10 +647,10 @@ private class WorldRenderer(private val session:GameSession):GLSurfaceView.Rende
             b.smooth(p00,slopeNormal(x,z),p01,slopeNormal(x,z+step),p11,slopeNormal(x+step,z+step),c00)
             b.smooth(p00,slopeNormal(x,z),p11,slopeNormal(x+step,z+step),p10,slopeNormal(x+step,z),c11)
         }
-        addTrail(b,listOf(V2(0f,1f),V2(2f,5f),V2(7f,9f),V2(14f,10f),V2(19f,6f)),1.7f,0xffbdad83)
-        addTrail(b,listOf(V2(0f,0f),V2(-5f,4f),V2(-10f,8f),V2(-16f,7f),V2(-21f,1f)),1.55f,0xffc3b58d)
-        addTrail(b,listOf(V2(0f,0f),V2(-5f,-3f),V2(-11f,-8f),V2(-17f,-13f),V2(-23f,-17f)),1.6f,0xffc9b88f)
-        addTrail(b,listOf(V2(1f,-1f),V2(2f,-7f),V2(1f,-14f),V2(3f,-21f)),1.55f,0xffc5b48d)
+        addTrail(b,listOf(V2(0f,1f),V2(2f,5f),V2(7f,9f),V2(14f,10f),V2(19f,6f)),1.7f,0xffbdad83.toInt())
+        addTrail(b,listOf(V2(0f,0f),V2(-5f,4f),V2(-10f,8f),V2(-16f,7f),V2(-21f,1f)),1.55f,0xffc3b58d.toInt())
+        addTrail(b,listOf(V2(0f,0f),V2(-5f,-3f),V2(-11f,-8f),V2(-17f,-13f),V2(-23f,-17f)),1.6f,0xffc9b88f.toInt())
+        addTrail(b,listOf(V2(1f,-1f),V2(2f,-7f),V2(1f,-14f),V2(3f,-21f)),1.55f,0xffc5b48d.toInt())
         val random=java.util.Random(8721)
         for(i in 0 until 105) {
             val angle=random.nextFloat()*2f*PI.toFloat();val radius=10f+random.nextFloat()*18f
@@ -662,16 +662,16 @@ private class WorldRenderer(private val session:GameSession):GLSurfaceView.Rende
             val angle=2f*PI.toFloat()*i/18f;val x=30f*cos(angle);val z=30f*sin(angle)
             addTree(b,x,terrainHeight(x,z),z,1.2f+(i%3)*.35f,i%3)
         }
-        addCottage(b,6f,terrainHeight(6f,4f),4f,0xffd7ad7c,0xff695451,1.2f)
-        addCottage(b,9f,terrainHeight(9f,7f),7f,0xffd4c299,0xff8b5547,1f)
-        addCottage(b,-7f,terrainHeight(-7f,8f),8f,0xffd7c7aa,0xff607984,1.12f)
-        addCottage(b,-11f,terrainHeight(-11f,6f),6f,0xffbd9c7c,0xff765a50,.9f)
-        addCottage(b,16f,terrainHeight(16f,-6f),-6f,0xffd9c198,0xffa45c46,1.1f)
+        addCottage(b,6f,terrainHeight(6f,4f),4f,0xffd7ad7c.toInt(),0xff695451.toInt(),1.2f)
+        addCottage(b,9f,terrainHeight(9f,7f),7f,0xffd4c299.toInt(),0xff8b5547.toInt(),1f)
+        addCottage(b,-7f,terrainHeight(-7f,8f),8f,0xffd7c7aa.toInt(),0xff607984.toInt(),1.12f)
+        addCottage(b,-11f,terrainHeight(-11f,6f),6f,0xffbd9c7c.toInt(),0xff765a50.toInt(),.9f)
+        addCottage(b,16f,terrainHeight(16f,-6f),-6f,0xffd9c198.toInt(),0xffa45c46.toInt(),1.1f)
         addLighthouse(b,-22f,terrainHeight(-22f,-14f),-14f)
         addDock(b,0f,terrainHeight(0f,29f),29f)
-        addMountain(b,-22f,terrainHeight(-22f,11f),11f,8f,14f,0xff637b83)
-        addMountain(b,22f,terrainHeight(22f,-12f),-12f,9f,17f,0xff6b8387)
-        addMountain(b,8f,terrainHeight(8f,24f),24f,8f,13f,0xff758d88)
+        addMountain(b,-22f,terrainHeight(-22f,11f),11f,8f,14f,0xff637b83.toInt())
+        addMountain(b,22f,terrainHeight(22f,-12f),-12f,9f,17f,0xff6b8387.toInt())
+        addMountain(b,8f,terrainHeight(8f,24f),24f,8f,13f,0xff758d88.toInt())
         addBridge(b,0f,terrainHeight(0f,28f),28f)
         return b
     }
