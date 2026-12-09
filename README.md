@@ -1,75 +1,37 @@
-# VidDownloader
+# Pinehaven: Town Builder
 
-Android video downloader built with Jetpack Compose: paste-a-link extractor, a
-built-in browser with media sniffing, a background download manager, a gesture
-video player and a media library.
+A cozy, playable 3D-style town-building simulator for Android. Lay out roads,
+place homes, shops, parks, and a power station, then watch Pinehaven grow and
+earn income over time. Your town is saved on-device.
 
-Downloads from web pages (YouTube, TikTok, Instagram, X, Facebook, …) are
-resolved by a **yt-dlp engine that runs on the device** — no third-party
-extraction service is required.
+## Play
 
-## Build
+- Pick a building or road from the bottom build bar, then tap an empty tile.
+- Drag to pan/orbit the town; pinch to zoom.
+- Shops generate coins, homes grow the population, parks improve happiness,
+  and a power station accelerates growth.
+- Pause or speed up the simulation. The festival button gives a one-time
+  council grant; **New Town** resets your saved city.
 
-```bash
-# Debug APK
-./gradlew :app:assembleDebug        # or: gradle :app:assembleDebug
-```
+## Build an installable APK
 
-Requirements:
+The Android app is built with Kotlin and Jetpack Compose; its isometric scene
+uses a perspective projection and layered 3D geometry. The APK is small and
+runs offline. Unreal Engine is not part of this project: its proprietary editor
+and Android toolchain are not installed in this environment, so this version
+uses an Android-native renderer rather than claiming to produce an Unreal build.
 
-| Tool   | Version                                                   |
-| ------ | --------------------------------------------------------- |
-| JDK    | 17                                                          |
-| Gradle | 9.3.1 (minimum required by AGP 9.1.x, see `gradle/wrapper`) |
-| AGP    | 9.1.1 (built-in Kotlin, no `kotlin-android` plugin)         |
-
-CI (`.github/workflows/build-apk.yml`) builds the debug APK on every push and
-uploads it as the `vid-debug-apk` artifact.
-
-Signing keystores are intentionally not committed. `app/build.gradle.kts` only
-registers a signing config when the keystore file exists, so a clean checkout
-builds with AGP's auto-generated debug key. To sign a release build, provide:
+Requirements: JDK 17, Android SDK, Gradle 9.3.1+.
 
 ```bash
-export KEYSTORE_PATH=/path/to/my-upload-key.jks   # defaults to ./my-upload-key.jks
-export STORE_PASSWORD=…
-export KEY_PASSWORD=…
+gradle --no-daemon :app:assembleDebug
 ```
 
-## Download engines
+Install `app/build/outputs/apk/debug/app-debug.apk` on an Android device (Android
+7.0 / API 24 or newer). The debug APK is signed with Gradle's standard debug
+key, so it is directly installable for testing.
 
-| Engine  | Used for                                             | Notes                                                    |
-| ------- | ---------------------------------------------------- | -------------------------------------------------------- |
-| `HTTP`  | direct media URLs (`.mp4`, `.mp3`, …) and sniffed media | OkHttp with `Range` resume                                |
-| `YTDLP` | web pages, HLS/DASH manifests (`.m3u8`, `.mpd`)      | bundled python + yt-dlp, ffmpeg muxing, resumable, cancellable |
-
-### The yt-dlp engine
-
-* Provided by [`youtubedl-android`](https://github.com/yausername/youtubedl-android)
-  (`io.github.junkfood02.youtubedl-android`), which ships a python runtime, the
-  yt-dlp script and ffmpeg as native libraries.
-* `YtDlpEngine` unpacks it on first launch (`ensureReady`), exposes a status
-  `StateFlow` for the UI, extracts metadata with `--dump-json`, downloads with
-  live progress/ETA, cancels via `destroyProcessById`, and can self-update the
-  yt-dlp binary from the stable channel (Settings → Download Engine).
-* Quality options map onto yt-dlp format selectors, e.g.
-  `bestvideo[height<=1080]+bestaudio/best[height<=1080]/best`; separate video and
-  audio streams are merged with ffmpeg, so 1080p and above actually work.
-* Audio-only options use `-x --audio-format m4a|mp3`.
-* Native binaries only ship for `arm64-v8a` and `armeabi-v7a`
-  (`defaultConfig.ndk.abiFilters`) and require `useLegacyPackaging = true` so the
-  `.so` payloads are extracted and executable at runtime.
-
-If the engine cannot start on a device (unsupported ABI, unpack failure), the app
-falls back to an optional yt-dlp HTTP service when `YTDLP_API_URL` was set at
-build time, and otherwise reports the failure instead of pretending to download.
-
-## Downloads location
-
-Files land in the app-specific external directory
-(`Android/data/<package>/files/Download`), so no storage permission is needed.
-
-## Licensing note
-
-`youtubedl-android`, yt-dlp and ffmpeg are GPL-licensed. Bundling them makes the
-distributed application subject to the GPL; keep that in mind before publishing.
+GitHub Actions runs the same build for pushes, pull requests, and manual runs.
+Open **Actions → Build APK → the latest successful run → Artifacts** and
+ download the `pinehaven-debug-apk` artifact. CI artifacts are temporary
+(builds are retained for 14 days).

@@ -3,12 +3,12 @@ package com.example.ui.theme
 import androidx.compose.ui.graphics.Color
 
 // Brand accents
-val NeonCyan = Color(0xFF00E5FF)
-val ElectricBlue = Color(0xFF2979FF)
-val DeepIndigo = Color(0xFF1A237E)
-val CyberPurple = Color(0xFF7C4DFF)
-val SuccessGreen = Color(0xFF00E676)
-val WarningAmber = Color(0xFFFFB300)
+val NeonCyan = Color(0xFF7CE0B4)
+val ElectricBlue = Color(0xFF94C8FF)
+val DeepIndigo = Color(0xFF1A3940)
+val CyberPurple = Color(0xFF82BFC0)
+val SuccessGreen = Color(0xFF72C891)
+val WarningAmber = Color(0xFFFFD476)
 val ErrorRed = Color(0xFFFF5252)
 
 // Dark Theme Colors
