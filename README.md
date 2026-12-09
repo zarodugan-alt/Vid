@@ -1,39 +1,37 @@
-# Aetherwild: Island Adventure
+# Aetherwild — Island Games
 
-A third-person Android 3D adventure set on a handcrafted island. The game uses a
-custom OpenGL ES 2.0 renderer with a perspective camera, lit 3D terrain, a
-walkable character, forests, cottages, a lighthouse, trails, collectibles, and
-animated game objects. The island is the shared hub for four playable modes:
+A touch-first Android 3D adventure powered by **Babylon.js 9**, packaged in a
+native Android WebView so the entire island and engine ship inside the APK and
+run offline. The renderer uses WebGL, a lit sculpted height-field, atmospheric
+fog, a shadowed third-person camera, water, forests, a detailed traveler model,
+a coastal village, a working lighthouse, and collectible 3D world props.
 
-- **The Lost Constellation** — explore the island, find eight star shards, and
-  bring them to the lighthouse.
-- **Skybridge Sprint** — race through eight checkpoints against a 90-second
-  clock; save your best time.
-- **Relic Rally** — discover five hidden artifacts before time runs out.
-- **Wildfire Archery** — turn to aim and land five shots on forest targets.
+Four games share the same open island:
+
+- **The Lost Constellation:** find eight star-shards and restore the lighthouse.
+- **Skybridge Sprint:** pass eight glowing gates before the 90-second timer ends;
+  your best time is saved.
+- **Relic Rally:** recover five hidden relics before time runs out.
+- **Wildfire Archery:** turn to aim and hit five woodland targets.
 
 ## Controls
 
-- Use the on-screen left stick to move.
-- Drag anywhere in the unobstructed world view to turn and look.
-- **Jump** clears terrain; **Ping** briefly points you toward nearby objects;
-  the race uses **Dash**, and archery uses **Fire**.
-- Tap **Games** to switch modes. Best results are saved on the device.
+- Use the left touch stick to move.
+- Drag the open 3D view to orbit/look around; pinch to zoom.
+- **Jump** clears the terrain. **Ping** points toward nearby objects. **Dash** is
+  available in the sprint; **Fire** is used at the archery range.
+- Select **Games** to switch activities. Best scores persist on-device.
 
-## Build / install
+## APK
 
-The project targets Android 7.0 / API 24 and newer. GitHub Actions builds a
-debug-signed, directly installable APK on pushes, pull requests, and manual runs.
-Open [Actions → Build APK](https://github.com/zarodugan-alt/Vid/actions), choose
-the latest successful run, and download `aetherwild-debug-apk`. Unzip it and
-install `app-debug.apk` on your device. CI artifacts are retained for 14 days.
+The GitHub Actions workflow builds a debug-signed installable APK for Android
+7.0/API 24 or later. From **Actions → Build Aetherwild APK**, download the
+`aetherwild-debug-apk` artifact, unzip it, and install `app-debug.apk`. Builds
+are retained for 14 days. Babylon.js is bundled locally under the Apache 2.0
+license; no web server or network access is needed to play.
 
-Requirements for a local build: JDK 17, Android SDK, and Gradle 9.3.1+.
+To build locally, use JDK 17, Android SDK, and Gradle 9.3.1+:
 
 ```bash
 gradle --no-daemon :app:assembleDebug
 ```
-
-The APK is a native Android/OpenGL ES game, not an Unreal Engine project. The
-3D world and character are procedurally assembled by the project itself, so no
-external proprietary game-engine installation is required.

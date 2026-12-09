@@ -1,6 +1,6 @@
 {
-  "name": "Aetherwild: Island Adventure",
-  "description": "Third-person Android 3D adventure with a handcrafted island hub and four playable modes: exploration, checkpoint racing, relic hunting, and archery.",
+  "name": "Aetherwild: Island Games",
+  "description": "Babylon.js-powered Android 3D adventure with an explorable island and four gameplay modes: constellation quest, checkpoint sprint, relic hunt, and archery.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

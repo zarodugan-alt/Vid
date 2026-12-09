@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "VidDownloader"
+rootProject.name = "Aetherwild"
 
 include(":app")
