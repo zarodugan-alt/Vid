@@ -1,37 +1,39 @@
-# Pinehaven: Town Builder
+# Aetherwild: Island Adventure
 
-A cozy, playable 3D-style town-building simulator for Android. Lay out roads,
-place homes, shops, parks, and a power station, then watch Pinehaven grow and
-earn income over time. Your town is saved on-device.
+A third-person Android 3D adventure set on a handcrafted island. The game uses a
+custom OpenGL ES 2.0 renderer with a perspective camera, lit 3D terrain, a
+walkable character, forests, cottages, a lighthouse, trails, collectibles, and
+animated game objects. The island is the shared hub for four playable modes:
 
-## Play
+- **The Lost Constellation** — explore the island, find eight star shards, and
+  bring them to the lighthouse.
+- **Skybridge Sprint** — race through eight checkpoints against a 90-second
+  clock; save your best time.
+- **Relic Rally** — discover five hidden artifacts before time runs out.
+- **Wildfire Archery** — turn to aim and land five shots on forest targets.
 
-- Pick a building or road from the bottom build bar, then tap an empty tile.
-- Drag to pan/orbit the town; pinch to zoom.
-- Shops generate coins, homes grow the population, parks improve happiness,
-  and a power station accelerates growth.
-- Pause or speed up the simulation. The festival button gives a one-time
-  council grant; **New Town** resets your saved city.
+## Controls
 
-## Build an installable APK
+- Use the on-screen left stick to move.
+- Drag anywhere in the unobstructed world view to turn and look.
+- **Jump** clears terrain; **Ping** briefly points you toward nearby objects;
+  the race uses **Dash**, and archery uses **Fire**.
+- Tap **Games** to switch modes. Best results are saved on the device.
 
-The Android app is built with Kotlin and Jetpack Compose; its isometric scene
-uses an isometric projection with layered 3D-style geometry. The APK is small and
-runs offline. Unreal Engine is not part of this project: its proprietary editor
-and Android toolchain are not installed in this environment, so this version
-uses an Android-native renderer rather than claiming to produce an Unreal build.
+## Build / install
 
-Requirements: JDK 17, Android SDK, Gradle 9.3.1+.
+The project targets Android 7.0 / API 24 and newer. GitHub Actions builds a
+debug-signed, directly installable APK on pushes, pull requests, and manual runs.
+Open [Actions → Build APK](https://github.com/zarodugan-alt/Vid/actions), choose
+the latest successful run, and download `aetherwild-debug-apk`. Unzip it and
+install `app-debug.apk` on your device. CI artifacts are retained for 14 days.
+
+Requirements for a local build: JDK 17, Android SDK, and Gradle 9.3.1+.
 
 ```bash
 gradle --no-daemon :app:assembleDebug
 ```
 
-Install `app/build/outputs/apk/debug/app-debug.apk` on an Android device (Android
-7.0 / API 24 or newer). The debug APK is signed with Gradle's standard debug
-key, so it is directly installable for testing.
-
-GitHub Actions runs the same build for pushes, pull requests, and manual runs.
-Open **Actions → Build APK → the latest successful run → Artifacts** and
- download the `pinehaven-debug-apk` artifact. CI artifacts are temporary
-(builds are retained for 14 days).
+The APK is a native Android/OpenGL ES game, not an Unreal Engine project. The
+3D world and character are procedurally assembled by the project itself, so no
+external proprietary game-engine installation is required.

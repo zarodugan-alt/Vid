@@ -1,4 +1,4 @@
-name: Build Pinehaven APK
+name: Build Aetherwild APK
 
 on:
   push:
@@ -40,7 +40,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: pinehaven-debug-apk
+          name: aetherwild-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14

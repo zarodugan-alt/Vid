@@ -8,7 +8,7 @@ android {
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.pinehaven.townbuilder"
+    applicationId = "com.aetherwild.islandadventure"
     minSdk = 24
     targetSdk = 36
     versionCode = 1
