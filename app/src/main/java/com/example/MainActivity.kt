@@ -44,7 +44,7 @@ class MainActivity : Activity() {
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                     val uri = request.url
                     if (uri.host != "aetherwild.local") return WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(byteArrayOf()))
-                    val relative = uri.path.removePrefix("/")
+                    val relative = uri.path.orEmpty().removePrefix("/")
                     if (relative.contains("..") || relative.isBlank()) return WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(byteArrayOf()))
                     val mime = when {
                         relative.endsWith(".html") -> "text/html"
