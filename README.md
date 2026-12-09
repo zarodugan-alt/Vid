@@ -16,7 +16,7 @@ earn income over time. Your town is saved on-device.
 ## Build an installable APK
 
 The Android app is built with Kotlin and Jetpack Compose; its isometric scene
-uses a perspective projection and layered 3D geometry. The APK is small and
+uses an isometric projection with layered 3D-style geometry. The APK is small and
 runs offline. Unreal Engine is not part of this project: its proprietary editor
 and Android toolchain are not installed in this environment, so this version
 uses an Android-native renderer rather than claiming to produce an Unreal build.
