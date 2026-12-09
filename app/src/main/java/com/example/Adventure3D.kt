@@ -68,6 +68,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.max
@@ -437,7 +438,7 @@ private class GameSurface(context: Context, private val session: GameSession) : 
     var knob by remember { mutableStateOf(Offset.Zero) }
     Canvas(modifier.size(124.dp).pointerInput(Unit) {
         fun update(p:Offset) {
-            val r=size.minDimension*.34f
+            val r=min(size.width,size.height).toFloat()*.34f
             val dx=p.x-size.width/2f; val dy=p.y-size.height/2f
             val m=sqrt(dx*dx+dy*dy).coerceAtLeast(1f)
             val f=min(1f,r/m)
@@ -537,7 +538,7 @@ private class WorldRenderer(private val session:GameSession):GLSurfaceView.Rende
     override fun onSurfaceCreated(gl:GL10?,config:EGLConfig?) {
         GLES20.glClearColor(.49f,.76f,.9f,1f);GLES20.glEnable(GLES20.GL_DEPTH_TEST);GLES20.glEnable(GLES20.GL_CULL_FACE);GLES20.glCullFace(GLES20.GL_BACK);GLES20.glEnable(GLES20.GL_BLEND);GLES20.glBlendFunc(GLES20.GL_SRC_ALPHA,GLES20.GL_ONE_MINUS_SRC_ALPHA)
         program=linkProgram(shaderV,shaderF);positionAttr=GLES20.glGetAttribLocation(program,"aPosition");normalAttr=GLES20.glGetAttribLocation(program,"aNormal");colorAttr=GLES20.glGetAttribLocation(program,"aColor");mvpUniform=GLES20.glGetUniformLocation(program,"uMVP");modelUniform=GLES20.glGetUniformLocation(program,"uModel");lightUniform=GLES20.glGetUniformLocation(program,"uLight");cameraUniform=GLES20.glGetUniformLocation(program,"uCamera");timeUniform=GLES20.glGetUniformLocation(program,"uTime");waterUniform=GLES20.glGetUniformLocation(program,"uWater")
-        world=upload(buildWorld());water=upload(buildWater());playerCore=upload(buildPlayerCore());arm=upload(buildLimb(0xffd8a16e));leg=upload(buildLimb(0xff31506a));crystal=upload(buildCrystal());ring=upload(buildRing());relic=upload(buildRelic());target=upload(buildTarget());arrow=upload(buildArrow())
+        world=upload(buildWorld());water=upload(buildWater());playerCore=upload(buildPlayerCore());arm=upload(buildLimb(0xffd8a16e.toInt()));leg=upload(buildLimb(0xff31506a.toInt()));crystal=upload(buildCrystal());ring=upload(buildRing());relic=upload(buildRelic());target=upload(buildTarget());arrow=upload(buildArrow())
         last=System.nanoTime()
     }
     override fun onSurfaceChanged(gl:GL10?,w:Int,h:Int){width=w;height=h.coerceAtLeast(1);GLES20.glViewport(0,0,w,height);Matrix.perspectiveM(projection,0,62f,w.toFloat()/height,.1f,180f)}
